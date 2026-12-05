@@ -58,3 +58,23 @@ The company's colors as the designs started: dark `#0b0b0b` for the header, acce
 ## When you finish
 
 End with a short plain-English summary for the owner: what changed in the email and/or the proposal, anything you couldn't do (for example something email programs can't show), and anything they should check. Skip code and file paths unless they help.
+
+## Email layouts: every email the apps send
+
+Besides the customer email (`email.html`) there is one email template per kind of reader, all in `site/templates/`:
+
+- `email.html`: Customer emails (customers). Replies, proposals, invoices, receipts, change orders, color forms and every other message to a customer. Extra placeholders: `logo_url`, `signature_html`, `company_address`, `company_phone`, `company_email`, `company_website`.
+- `email-reminder.html`: Customer reminders (customers). Visit and start-day reminders and schedule notices: a big date card on top, then the message. Extra placeholders: `event_label`, `event_when`, `event_where`, `logo_url`, `signature_html`, `company_address`, `company_phone`, `company_email`, `company_website`.
+- `email-crew.html`: Crew & trade partners (crews and subcontractors). Work offers, booked and counter notices, crew portal links and job messages: a job strip on top. Extra placeholders: `job_label`, `job_address`, `job_dates`, `job_amount`, `logo_url`, `signature_html`, `company_phone`.
+- `email-staff.html`: Team emails (employees (pms, office, owners)). TRUNK notices and reminders, CORE staff alerts, approvals and questions: compact, with an urgent tag. Extra placeholders: `app_name`, `urgent_label`, `lines_html`, `person_name`.
+- `email-digest.html`: Daily roundups (employees). The morning summary and the daily roundup: a headline count, then sections of what's due. Extra placeholders: `app_name`, `digest_title`, `digest_date`, `summary_line`, `sections_html`, `person_name`.
+- `email-alert.html`: System alerts (csos and owners). When something didn't go through (a call that didn't reach CORE, a failed hand-off): plain, red edge, the facts. Extra placeholders: `app_name`, `alert_title`, `lines_html`.
+
+Rules for all of them:
+
+- Every layout keeps these placeholders, so an app can send any email in any layout: `subject`, `preheader`, `greeting`, `body_html`, `button_label`, `button_url`, `footer_note`, `company_name`. The email rules above (tables, inline styles, 600px, bulletproof buttons) apply to each one.
+- `site/templates/catalog.json` lists every email the apps send and the layout it uses. To move an email to another design, change its `layout` to another layout's `id`. Don't remove emails from it, don't rename kinds, and keep it valid JSON.
+- When the owner wants one email to look different from the rest of its layout, copy that layout to `site/templates/kinds/<kind>.html` (the kind from catalog.json) and change the copy. The apps use that file for that email only.
+- Team emails, roundups and alerts go to employees and CSOS: keep them quick to read on a phone, with no customer-style marketing. Alerts stay plain.
+- "Make everything match" means the same colors, fonts and header across all layouts. Keep the family look unless the owner asks otherwise.
+- Sample content for each layout is in `sample.json` under the template's name (for example `"email-staff"`). `/layout?name=email-staff` shows one layout; `/layout?name=email-crew&kind=work_offer` shows that email's own design when it has one.

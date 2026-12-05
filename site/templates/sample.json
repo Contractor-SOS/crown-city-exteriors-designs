@@ -35,5 +35,72 @@
     "deposit": "$2,895.00",
     "terms_html": "<p style=\"margin:0 0 6px;\">30% deposit to schedule, balance due on completion and walkthrough. Colors are confirmed in writing before work starts. Rain days move the schedule; we'll tell you the night before.</p><p style=\"margin:0;\">Sample terms for the design preview. Real terms come from CORE.</p>",
     "prepared_by": "Red, Project Manager"
+  },
+  "email-reminder": {
+    "subject": "Reminder: your estimate visit with Crown City Exteriors is tomorrow",
+    "preheader": "Tuesday at 10 am. Sergio will walk the house with you.",
+    "event_label": "Estimate visit",
+    "event_when": "Tuesday, December 8 · 10:00 AM",
+    "event_where": "456 Example Avenue, Sample City",
+    "greeting": "See you tomorrow, Jordan",
+    "body_html": "<p style=\"margin:0 0 14px;\">Sergio will walk the house with you, check the siding and trim, and talk through colors. It takes about 45 minutes.</p><p style=\"margin:0 0 14px;\">If something came up, use the button to pick another time.</p>",
+    "button_label": "Change the time",
+    "button_url": "https://example.com/visit",
+    "signature_html": "<p style=\"margin:0;\">Thanks,<br><strong>Red</strong><br><span style=\"color:#6b6b6b;\">Project Manager, Crown City Exteriors</span></p>",
+    "footer_note": "Sample reminder for the design preview. Real reminders are filled in by CORE."
+  },
+  "email-crew": {
+    "subject": "New job: exterior repaint at 456 Example Avenue",
+    "preheader": "Body and trim, 3 days, starts Dec 14. Answer by Friday 5 pm.",
+    "job_label": "Exterior repaint: body and trim",
+    "job_address": "456 Example Avenue, Sample City",
+    "job_dates": "Mon Dec 14 – Wed Dec 16",
+    "job_amount": "$3,850.00",
+    "greeting": "A new job is open, Luis",
+    "body_html": "<p style=\"margin:0 0 14px;\">Two coats on the body and trim, prep included. Materials are on site the morning you start.</p><p style=\"margin:0 0 14px;\">Answer by <strong>Friday at 5 pm</strong>. The first crew to accept gets it.</p>",
+    "button_label": "See the job and answer",
+    "button_url": "https://example.com/crew",
+    "signature_html": "<p style=\"margin:0;\">Thanks,<br><strong>Red</strong>, Project Manager</p>",
+    "footer_note": "Sample crew email for the design preview. Real ones are filled in by CORE."
+  },
+  "email-staff": {
+    "subject": "Urgent: change order at 456 Example Avenue",
+    "preheader": "Luis found rotted fascia. The job is on hold until you answer.",
+    "app_name": "TRUNK",
+    "urgent_label": "Urgent",
+    "person_name": "Red",
+    "greeting": "A crew needs a change order answered",
+    "body_html": "<p style=\"margin:0 0 12px;\">Luis found rotted fascia on the back of the house. The job is on hold until you answer.</p>",
+    "lines_html": "• Job: 456 Example Avenue (deal 1042)<br>• Asked by: Luis, Sample Painting<br>• Added cost: about $420<br>• Due: answer within 2 hours",
+    "button_label": "Open in TRUNK",
+    "button_url": "https://example.com/trunk",
+    "footer_note": "You get this because you are the PM on this job. Change which emails you get in TRUNK settings."
+  },
+  "email-digest": {
+    "subject": "Crown City Exteriors roundup · Sat Dec 5 · 3 need you",
+    "preheader": "3 need you, 5 are on track, 1 crew starts Monday.",
+    "app_name": "TRUNK",
+    "digest_title": "Morning summary",
+    "digest_date": "Saturday, December 5",
+    "summary_line": "3 things need you today",
+    "person_name": "Red",
+    "greeting": "Good morning, Red.",
+    "body_html": "<p style=\"margin:0 0 10px;\">Here is what changed overnight and what is due.</p>",
+    "sections_html": "<p style=\"margin:14px 0 4px; font-weight:bold; color:#b42318;\">Needs you</p><p style=\"margin:0;\">• Answer the change order at 456 Example Avenue<br>• Call back Jordan Smith about colors<br>• Approve the materials order for deal 1038</p><p style=\"margin:14px 0 4px; font-weight:bold;\">On track</p><p style=\"margin:0;\">• 5 jobs on schedule this week<br>• Luis's crew starts Monday at 12 Oak Street</p>",
+    "button_label": "Open my day",
+    "button_url": "https://example.com/trunk/day",
+    "footer_note": "Sent every morning at 6:30. Change the time or turn it off in TRUNK settings."
+  },
+  "email-alert": {
+    "subject": "RAIN: a call for Crown City Exteriors didn't reach CORE",
+    "preheader": "The call is saved in RAIN. CORE did not answer.",
+    "app_name": "RAIN",
+    "alert_title": "A call didn't reach CORE",
+    "greeting": "Hi CSOS,",
+    "body_html": "<p style=\"margin:0;\">RAIN saved the call, but CORE didn't accept it after 3 tries. Nothing is lost: retry from RAIN once CORE answers again.</p>",
+    "lines_html": "Caller: Jordan Smith (555) 010-2299<br>When: Dec 5, 9:42 AM<br>CORE answered: 503, try 3 of 3",
+    "button_label": "Open the call in RAIN",
+    "button_url": "https://example.com/rain",
+    "footer_note": "System alert. Sent to CSOS and the owners."
   }
 }

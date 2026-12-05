@@ -1,0 +1,405 @@
+{
+  "about": "Which design each email uses. CORE, TRUNK and RAIN look an email up by its kind: site/templates/kinds/<kind>.html when that file exists, else the file of the layout named here, else email.html. Change a layout to move an email to another design.",
+  "version": 1,
+  "layouts": [
+    {
+      "id": "customer",
+      "file": "email.html",
+      "name": "Customer emails",
+      "audience": "Customers",
+      "placeholders": [
+        "subject",
+        "preheader",
+        "greeting",
+        "body_html",
+        "button_label",
+        "button_url",
+        "footer_note",
+        "company_name",
+        "logo_url",
+        "signature_html",
+        "company_address",
+        "company_phone",
+        "company_email",
+        "company_website"
+      ]
+    },
+    {
+      "id": "reminder",
+      "file": "email-reminder.html",
+      "name": "Customer reminders",
+      "audience": "Customers",
+      "placeholders": [
+        "subject",
+        "preheader",
+        "greeting",
+        "body_html",
+        "button_label",
+        "button_url",
+        "footer_note",
+        "company_name",
+        "event_label",
+        "event_when",
+        "event_where",
+        "logo_url",
+        "signature_html",
+        "company_address",
+        "company_phone",
+        "company_email",
+        "company_website"
+      ]
+    },
+    {
+      "id": "crew",
+      "file": "email-crew.html",
+      "name": "Crew & trade partners",
+      "audience": "Crews and subcontractors",
+      "placeholders": [
+        "subject",
+        "preheader",
+        "greeting",
+        "body_html",
+        "button_label",
+        "button_url",
+        "footer_note",
+        "company_name",
+        "job_label",
+        "job_address",
+        "job_dates",
+        "job_amount",
+        "logo_url",
+        "signature_html",
+        "company_phone"
+      ]
+    },
+    {
+      "id": "staff",
+      "file": "email-staff.html",
+      "name": "Team emails",
+      "audience": "Employees (PMs, office, owners)",
+      "placeholders": [
+        "subject",
+        "preheader",
+        "greeting",
+        "body_html",
+        "button_label",
+        "button_url",
+        "footer_note",
+        "company_name",
+        "app_name",
+        "urgent_label",
+        "lines_html",
+        "person_name"
+      ]
+    },
+    {
+      "id": "digest",
+      "file": "email-digest.html",
+      "name": "Daily roundups",
+      "audience": "Employees",
+      "placeholders": [
+        "subject",
+        "preheader",
+        "greeting",
+        "body_html",
+        "button_label",
+        "button_url",
+        "footer_note",
+        "company_name",
+        "app_name",
+        "digest_title",
+        "digest_date",
+        "summary_line",
+        "sections_html",
+        "person_name"
+      ]
+    },
+    {
+      "id": "alert",
+      "file": "email-alert.html",
+      "name": "System alerts",
+      "audience": "CSOS and owners",
+      "placeholders": [
+        "subject",
+        "preheader",
+        "greeting",
+        "body_html",
+        "button_label",
+        "button_url",
+        "footer_note",
+        "company_name",
+        "app_name",
+        "alert_title",
+        "lines_html"
+      ]
+    }
+  ],
+  "emails": [
+    {
+      "kind": "lead_reply",
+      "name": "Reply to a new request",
+      "app": "CORE",
+      "layout": "customer",
+      "subject": "We got your request — {{company_name}}"
+    },
+    {
+      "kind": "estimate_visit_booked",
+      "name": "Estimate visit booked or moved",
+      "app": "CORE",
+      "layout": "customer",
+      "subject": "Your estimate visit with {{company_name}} is booked"
+    },
+    {
+      "kind": "estimate_visit_reminder",
+      "name": "Estimate visit reminder",
+      "app": "CORE",
+      "layout": "reminder",
+      "subject": "Reminder: your estimate visit with {{company_name}} is on …"
+    },
+    {
+      "kind": "proposal",
+      "name": "Proposal sent",
+      "app": "CORE",
+      "layout": "customer",
+      "subject": "Your proposal from {{company_name}}"
+    },
+    {
+      "kind": "proposal_revision",
+      "name": "Revised proposal",
+      "app": "CORE",
+      "layout": "customer",
+      "subject": "Your updated proposal from {{company_name}}"
+    },
+    {
+      "kind": "change_order",
+      "name": "Change order to sign",
+      "app": "CORE",
+      "layout": "customer",
+      "subject": "A change to your project with {{company_name}}"
+    },
+    {
+      "kind": "color_form",
+      "name": "Color selection form (and re-sent colors)",
+      "app": "CORE",
+      "layout": "customer",
+      "subject": "Pick your colors"
+    },
+    {
+      "kind": "deposit_request",
+      "name": "Deposit request",
+      "app": "CORE",
+      "layout": "customer",
+      "subject": "Your deposit to schedule"
+    },
+    {
+      "kind": "materials_confirm",
+      "name": "Materials to confirm",
+      "app": "CORE",
+      "layout": "customer",
+      "subject": "Please confirm your materials"
+    },
+    {
+      "kind": "job_booked",
+      "name": "Project booked or new start day",
+      "app": "CORE",
+      "layout": "customer",
+      "subject": "Your project with {{company_name}} is booked"
+    },
+    {
+      "kind": "start_tomorrow",
+      "name": "Project starts tomorrow",
+      "app": "CORE",
+      "layout": "reminder",
+      "subject": "Your project with {{company_name}} starts tomorrow"
+    },
+    {
+      "kind": "weather_day",
+      "name": "Weather day",
+      "app": "CORE",
+      "layout": "reminder",
+      "subject": "Weather day …: {{company_name}}"
+    },
+    {
+      "kind": "walkthrough",
+      "name": "Final walkthrough",
+      "app": "CORE",
+      "layout": "reminder",
+      "subject": "{{company_name}} would like to do your final walkthrough on …"
+    },
+    {
+      "kind": "invoice",
+      "name": "Final invoice",
+      "app": "CORE",
+      "layout": "customer",
+      "subject": "Your final invoice from {{company_name}}"
+    },
+    {
+      "kind": "payment_receipt",
+      "name": "Payment receipt",
+      "app": "CORE",
+      "layout": "customer",
+      "subject": "Receipt for your payment to {{company_name}}"
+    },
+    {
+      "kind": "review_request",
+      "name": "Review request",
+      "app": "CORE",
+      "layout": "customer",
+      "subject": "How did we do?"
+    },
+    {
+      "kind": "portal_link",
+      "name": "Customer portal link",
+      "app": "CORE",
+      "layout": "customer",
+      "subject": "Your project page"
+    },
+    {
+      "kind": "customer_message",
+      "name": "Message or reply typed by staff",
+      "app": "CORE",
+      "layout": "customer",
+      "subject": "A message from {{company_name}}"
+    },
+    {
+      "kind": "work_offer",
+      "name": "New work offer",
+      "app": "CORE",
+      "layout": "crew",
+      "subject": "New job: …"
+    },
+    {
+      "kind": "work_offer_reminder",
+      "name": "Work offer closing reminder",
+      "app": "CORE",
+      "layout": "crew",
+      "subject": "Reminder: the … job closes …"
+    },
+    {
+      "kind": "work_offer_selected",
+      "name": "You've been selected / Booked",
+      "app": "CORE",
+      "layout": "crew",
+      "subject": "Booked — … job"
+    },
+    {
+      "kind": "work_offer_counter",
+      "name": "Counter offer and answer",
+      "app": "CORE",
+      "layout": "crew",
+      "subject": "A counter for the … job"
+    },
+    {
+      "kind": "work_offer_updated",
+      "name": "Job updated, accept again?",
+      "app": "CORE",
+      "layout": "crew",
+      "subject": "Job updated — do you accept the … job?"
+    },
+    {
+      "kind": "crew_portal_link",
+      "name": "Crew portal link",
+      "app": "CORE",
+      "layout": "crew",
+      "subject": "Your crew page"
+    },
+    {
+      "kind": "crew_job_message",
+      "name": "Message about a job",
+      "app": "CORE",
+      "layout": "crew",
+      "subject": "A message about your job at …"
+    },
+    {
+      "kind": "core_staff_alert",
+      "name": "Staff alert (new lead, answer overdue, change order…)",
+      "app": "CORE",
+      "layout": "staff",
+      "subject": "[Urgent] … — deal …"
+    },
+    {
+      "kind": "core_daily_roundup",
+      "name": "Daily roundup",
+      "app": "CORE",
+      "layout": "digest",
+      "subject": "{{company_name}} roundup · … · 3 need you"
+    },
+    {
+      "kind": "trunk_task_assigned",
+      "name": "Task assigned or reassigned",
+      "app": "TRUNK",
+      "layout": "staff",
+      "subject": "New task: …"
+    },
+    {
+      "kind": "trunk_task_due",
+      "name": "Task due or overdue reminder",
+      "app": "TRUNK",
+      "layout": "staff",
+      "subject": "Due today: …"
+    },
+    {
+      "kind": "trunk_task_escalated",
+      "name": "Task escalated",
+      "app": "TRUNK",
+      "layout": "staff",
+      "subject": "Urgent: … is overdue"
+    },
+    {
+      "kind": "trunk_question",
+      "name": "Question asked or answered",
+      "app": "TRUNK",
+      "layout": "staff",
+      "subject": "Question: …"
+    },
+    {
+      "kind": "trunk_approval",
+      "name": "Approval requested or decided",
+      "app": "TRUNK",
+      "layout": "staff",
+      "subject": "Approval needed: …"
+    },
+    {
+      "kind": "trunk_mention",
+      "name": "Mention, must-read or room message",
+      "app": "TRUNK",
+      "layout": "staff",
+      "subject": "… mentioned you"
+    },
+    {
+      "kind": "trunk_ticket",
+      "name": "CSOS ticket update",
+      "app": "TRUNK",
+      "layout": "staff",
+      "subject": "Ticket update: …"
+    },
+    {
+      "kind": "trunk_urgent_change_order",
+      "name": "Urgent change order from a crew",
+      "app": "TRUNK",
+      "layout": "staff",
+      "subject": "Urgent: change order at …"
+    },
+    {
+      "kind": "trunk_meeting_summary",
+      "name": "Meeting summary",
+      "app": "TRUNK",
+      "layout": "staff",
+      "subject": "Meeting summary: …"
+    },
+    {
+      "kind": "trunk_morning_summary",
+      "name": "Morning summary",
+      "app": "TRUNK",
+      "layout": "digest",
+      "subject": "Your morning summary"
+    },
+    {
+      "kind": "rain_sync_alert",
+      "name": "A call didn't reach CORE, TRUNK or CSOS",
+      "app": "RAIN",
+      "layout": "alert",
+      "subject": "RAIN: a call for … didn't reach CORE"
+    }
+  ]
+}

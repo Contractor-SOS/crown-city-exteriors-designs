@@ -6,22 +6,61 @@
 <title>Email and PDF designs</title>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="/assets/css/viewer.css">
+<style>
+  .uses { margin-top: 28px; background: #fff; border-radius: 10px; padding: 16px 18px; box-shadow: 0 2px 10px rgba(0,0,0,.08); }
+  .uses h2 { font-size: 16px; margin: 0 0 10px; }
+  .uses table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .uses th, .uses td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #eee; vertical-align: top; }
+  .uses th { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: #666; }
+</style>
 </head>
 <body>
   <div class="gallery">
     <h1>Email and PDF designs</h1>
-    <p class="lead">How customer emails and proposal PDFs look. Ask Claude in SEED for any change, like “put our house photo behind the header” or “make the proposal's table navy and gold”. Changes show here first and reach customers only after you approve them.</p>
-    <div class="cards">
-      <a class="card" href="/email"><div class="shot"><iframe data-design="email" title="Customer email preview" style="width:640px;height:1000px"></iframe></div><div class="label"><strong>Customer email</strong><span>The frame every customer email is sent in</span></div></a>
+    <p class="lead">How every email and the proposal PDF look. Ask Claude in SEED for any change, like “put our house photo behind the customer email header” or “make the team emails match the customer ones”. Changes show here first and reach anyone only after you approve them.</p>
+    <div class="cards" id="cards">
+      <a class="card" href="/email"><div class="shot"><iframe data-design="email" title="Customer email preview" style="width:640px;height:1000px"></iframe></div><div class="label"><strong>Customer emails</strong><span>The frame customer emails are sent in</span></div></a>
       <a class="card" href="/proposal"><div class="shot"><iframe data-design="proposal" title="Proposal PDF preview" style="width:816px;height:1056px"></iframe></div><div class="label"><strong>Proposal PDF</strong><span>The page layout of every proposal</span></div></a>
     </div>
+    <div class="uses"><h2>Which design each email uses</h2><table><thead><tr><th>Email</th><th>App</th><th>Design</th></tr></thead><tbody id="uses"></tbody></table></div>
   </div>
   <script src="/assets/js/designs.js"></script>
   <script>
-    document.querySelectorAll('iframe[data-design]').forEach(function (f) {
-      f.style.transform = 'translateX(-50%) scale(' + (f.dataset.design === 'email' ? 0.5 : 0.36) + ')';
-      SeedDesigns.load(f.dataset.design).then(function (html) { f.srcdoc = html; });
-    });
+    (function () {
+      function shot(f) {
+        f.style.transform = 'translateX(-50%) scale(' + (f.dataset.design === 'proposal' ? 0.36 : 0.5) + ')';
+        SeedDesigns.load(f.dataset.design).then(function (html) { f.srcdoc = html; }).catch(function () {});
+      }
+      document.querySelectorAll('iframe[data-design]').forEach(shot);
+      fetch('/templates/catalog.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (cat) {
+        var names = {};
+        var cards = document.getElementById('cards');
+        (cat.layouts || []).forEach(function (l) {
+          names[l.id] = l.name;
+          if (l.file === 'email.html' || !/^[a-z0-9-]+\.html$/.test(l.file)) return;
+          var key = l.file.replace(/\.html$/, '');
+          var a = document.createElement('a');
+          a.className = 'card';
+          a.href = '/layout?name=' + key;
+          var s = document.createElement('div'); s.className = 'shot';
+          var f = document.createElement('iframe'); f.dataset.design = key; f.title = l.name + ' preview'; f.style.width = '640px'; f.style.height = '1000px';
+          s.appendChild(f);
+          var lab = document.createElement('div'); lab.className = 'label';
+          var st = document.createElement('strong'); st.textContent = l.name;
+          var sp = document.createElement('span'); sp.textContent = 'For ' + String(l.audience || '').toLowerCase();
+          lab.appendChild(st); lab.appendChild(sp);
+          a.appendChild(s); a.appendChild(lab);
+          cards.insertBefore(a, cards.lastElementChild);
+          shot(f);
+        });
+        var body = document.getElementById('uses');
+        (cat.emails || []).forEach(function (e) {
+          var tr = document.createElement('tr');
+          [e.name, e.app, names[e.layout] || e.layout].forEach(function (v) { var td = document.createElement('td'); td.textContent = String(v || ''); tr.appendChild(td); });
+          body.appendChild(tr);
+        });
+      }).catch(function () {});
+    })();
   </script>
 </body>
 </html>

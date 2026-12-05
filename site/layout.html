@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email design</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/assets/css/viewer.css">
+</head>
+<body>
+  <div class="bar">
+    <span><a href="/">All designs</a> &nbsp;/&nbsp; <span class="title" id="title">Email</span></span>
+    <span class="tools" role="group" aria-label="Width">
+      <button type="button" data-w="600" aria-pressed="true">Computer</button>
+      <button type="button" data-w="375" aria-pressed="false">Phone</button>
+    </span>
+  </div>
+  <div class="stage"><iframe id="frame" title="Email design with sample content" style="width:640px;height:900px"></iframe></div>
+  <p class="note" id="note">Sample content. The apps put each real message inside this design. Ask Claude in SEED to change the look.</p>
+  <script src="/assets/js/designs.js"></script>
+  <script>
+    (function () {
+      var q = new URLSearchParams(location.search);
+      var safe = /^[a-z0-9-]{1,60}$/;
+      var name = safe.test(q.get('name') || '') ? q.get('name') : 'email';
+      var kind = /^[a-z0-9_]{1,60}$/.test(q.get('kind') || '') ? q.get('kind') : '';
+      var frame = document.getElementById('frame');
+      frame.addEventListener('load', function () { SeedDesigns.fitHeight(frame); setTimeout(function () { SeedDesigns.fitHeight(frame); }, 600); });
+      var bust = '?t=' + Date.now();
+      function text(url) { return fetch(url + bust, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }); }
+      Promise.all([
+        fetch('/templates/catalog.json' + bust, { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }),
+        fetch('/templates/sample.json' + bust, { cache: 'no-store' }).then(function (r) { return r.json(); }),
+        (kind ? text('/templates/kinds/' + kind + '.html').catch(function () { return null; }) : Promise.resolve(null)),
+      ]).then(function (res) {
+        var layout = ((res[0] && res[0].layouts) || []).filter(function (l) { return l.file === name + '.html'; })[0];
+        document.getElementById('title').textContent = (layout && layout.name) || name;
+        var own = res[2];
+        if (kind) document.getElementById('note').textContent = own ? 'This email has its own design (kinds/' + kind + '.html), shown with sample content.' : 'This email uses the ' + ((layout && layout.name) || name) + ' design, shown with sample content.';
+        return (own ? Promise.resolve(own) : text('/templates/' + name + '.html')).then(function (tpl) {
+          var sample = res[1] || {};
+          var data = Object.assign({}, sample.shared || {}, sample.email || {}, sample[name] || {});
+          var base = location.origin;
+          Object.keys(data).forEach(function (k) { data[k] = String(data[k] == null ? '' : data[k]).split('{{asset_base}}').join(base); });
+          data.asset_base = base;
+          frame.srcdoc = SeedDesigns.fill(tpl, data);
+        });
+      }).catch(function () { document.getElementById('note').textContent = 'This design is not in this branch yet.'; });
+      document.querySelectorAll('[data-w]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          document.querySelectorAll('[data-w]').forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+          frame.style.width = (Number(b.dataset.w) + 40) + 'px';
+          setTimeout(function () { SeedDesigns.fitHeight(frame); }, 250);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="x-apple-disable-message-reformatting">
+<meta name="color-scheme" content="light">
+<title>{{subject}}</title>
+<style>
+  @media (max-width: 620px) {
+    .card { width: 100% !important; }
+    .pad { padding-left: 22px !important; padding-right: 22px !important; }
+    .h1 { font-size: 22px !important; line-height: 28px !important; }
+  }
+</style>
+</head>
+<body style="margin:0; padding:0; background-color:#e9ebee;">
+  <!-- The preheader: the grey line inboxes show after the subject -->
+  <div style="display:none; max-height:0; overflow:hidden; mso-hide:all; font-size:1px; line-height:1px; color:#e9ebee;">{{preheader}}</div>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#e9ebee" style="background-color:#e9ebee;">
+    <tr>
+      <td align="center" style="padding:28px 12px 36px;">
+        <table role="presentation" class="card" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px; max-width:600px;">
+          <!-- Header: dark band, logo, accent rule -->
+          <tr>
+            <td align="center" bgcolor="#0b0b0b" style="background-color:#0b0b0b; padding:22px 24px 18px; border-radius:6px 6px 0 0;">
+              <!-- if:logo_url --><img src="{{logo_url}}" width="130" alt="{{company_name}}" style="display:block; width:130px; max-width:130px; height:auto; border:0;"><!-- /if:logo_url -->
+            </td>
+          </tr>
+          <tr>
+            <td bgcolor="#eaaa42" style="background-color:#eaaa42; height:4px; line-height:4px; font-size:4px;">&nbsp;</td>
+          </tr>
+          <!-- The job strip -->
+          <tr>
+            <td class="pad" bgcolor="#ffffff" style="background-color:#ffffff; padding:26px 44px 4px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top:2px solid #22398a; border-bottom:1px solid #e3e0d8;">
+                <tr><td style="height:8px; line-height:8px; font-size:8px;">&nbsp;</td><td></td></tr>
+                <!-- if:job_label -->
+                <tr>
+                  <td style="padding:3px 0; font-family:Arial, Helvetica, sans-serif; font-size:12px; letter-spacing:0.1em; text-transform:uppercase; color:#8a8a8a; width:90px;">Job</td>
+                  <td style="padding:3px 0; font-family:'Source Sans 3', Arial, Helvetica, sans-serif; font-size:15px; color:#111111;">{{job_label}}</td>
+                </tr>
+                <!-- /if:job_label -->
+                <!-- if:job_address -->
+                <tr>
+                  <td style="padding:3px 0; font-family:Arial, Helvetica, sans-serif; font-size:12px; letter-spacing:0.1em; text-transform:uppercase; color:#8a8a8a; width:90px;">Address</td>
+                  <td style="padding:3px 0; font-family:'Source Sans 3', Arial, Helvetica, sans-serif; font-size:15px; color:#111111;">{{job_address}}</td>
+                </tr>
+                <!-- /if:job_address -->
+                <!-- if:job_dates -->
+                <tr>
+                  <td style="padding:3px 0; font-family:Arial, Helvetica, sans-serif; font-size:12px; letter-spacing:0.1em; text-transform:uppercase; color:#8a8a8a; width:90px;">Dates</td>
+                  <td style="padding:3px 0; font-family:'Source Sans 3', Arial, Helvetica, sans-serif; font-size:15px; color:#111111;">{{job_dates}}</td>
+                </tr>
+                <!-- /if:job_dates -->
+                <!-- if:job_amount -->
+                <tr>
+                  <td style="padding:3px 0; font-family:Arial, Helvetica, sans-serif; font-size:12px; letter-spacing:0.1em; text-transform:uppercase; color:#8a8a8a; width:90px;">Pay</td>
+                  <td style="padding:3px 0; font-family:'Source Sans 3', Arial, Helvetica, sans-serif; font-size:15px; color:#111111;">{{job_amount}}</td>
+                </tr>
+                <!-- /if:job_amount -->
+                <tr><td style="height:8px; line-height:8px; font-size:8px;">&nbsp;</td><td></td></tr>
+              </table>
+            </td>
+          </tr>
+          <!-- The message -->
+          <tr>
+            <td class="pad" bgcolor="#ffffff" style="background-color:#ffffff; padding:22px 44px 12px; font-family:'Source Sans 3', Arial, Helvetica, sans-serif; font-size:16px; line-height:26px; color:#2b2b2b;">
+              <h1 class="h1" style="margin:0 0 16px; font-family:'Playfair Display', Georgia, 'Times New Roman', serif; font-weight:400; font-size:26px; line-height:32px; color:#111111;">{{greeting}}</h1>
+              {{body_html}}
+            </td>
+          </tr>
+          <!-- if:button_url -->
+          <tr>
+            <td class="pad" align="left" bgcolor="#ffffff" style="background-color:#ffffff; padding:14px 44px 8px;">
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td align="center" bgcolor="#22398a" style="background-color:#22398a; border-radius:4px;">
+                    <a href="{{button_url}}" style="display:inline-block; padding:13px 28px; font-family:Arial, Helvetica, sans-serif; font-size:15px; font-weight:bold; letter-spacing:0.03em; color:#ffffff; text-decoration:none; border-radius:4px; border-bottom:3px solid #eaaa42;">{{button_label}}</a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <!-- /if:button_url -->
+          <!-- Signature -->
+          <tr>
+            <td class="pad" bgcolor="#ffffff" style="background-color:#ffffff; padding:22px 44px 34px; font-family:'Source Sans 3', Arial, Helvetica, sans-serif; font-size:16px; line-height:24px; color:#2b2b2b; border-radius:0 0 6px 6px;">
+              {{signature_html}}
+            </td>
+          </tr>
+          <!-- Footer: internal, no customer details -->
+          <tr>
+            <td align="center" style="padding:18px 24px 0; font-family:Arial, Helvetica, sans-serif; font-size:12px; line-height:18px; color:#6b6b6b;">
+              <strong style="color:#22398a;">{{company_name}}</strong> &nbsp;·&nbsp; <a href="tel:{{company_phone}}" style="color:#6b6b6b; text-decoration:none;">{{company_phone}}</a><br>
+              <span style="color:#8c8c8c;">{{footer_note}}</span>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
