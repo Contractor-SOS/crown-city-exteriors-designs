@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proposal PDF design</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/assets/css/viewer.css">
+</head>
+<body>
+  <div class="bar">
+    <span><a href="/">All designs</a> &nbsp;/&nbsp; <span class="title">Proposal PDF</span></span>
+    <span class="tools"><button type="button" id="print">Save as PDF</button></span>
+  </div>
+  <div class="stage"><iframe id="frame" title="Proposal design with sample content" style="width:8.5in;height:11in"></iframe></div>
+  <p class="note">US Letter, sample content. CORE fills in each real proposal. Ask Claude in SEED to change the look.</p>
+  <script src="/assets/js/designs.js"></script>
+  <script>
+    var frame = document.getElementById('frame');
+    frame.addEventListener('load', function () { SeedDesigns.fitHeight(frame); setTimeout(function () { SeedDesigns.fitHeight(frame); }, 800); });
+    SeedDesigns.load('proposal').then(function (html) { frame.srcdoc = html; });
+    document.getElementById('print').addEventListener('click', function () { frame.contentWindow.focus(); frame.contentWindow.print(); });
+  </script>
+</body>
+</html>

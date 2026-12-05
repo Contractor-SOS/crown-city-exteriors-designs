@@ -1,0 +1,11 @@
+# Security headers for every page. Cloudflare Pages reads this file.
+# frame-ancestors lets SEED show these designs in a frame: the published app (c2lanh4vgm.zite.so), its editor
+# preview (zite-editor-c2lanh4vgm.zite.so), the Zite editor around it (app.zite.com) and SEED's planned custom domain.
+# Keep this rule, and don't add X-Frame-Options.
+/*
+  Content-Security-Policy: frame-ancestors 'self' https://c2lanh4vgm.zite.so https://zite-editor-c2lanh4vgm.zite.so https://app.zite.com https://forms.crowncityexteriors.com
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Robots-Tag: noindex
+/templates/*
+  Access-Control-Allow-Origin: *

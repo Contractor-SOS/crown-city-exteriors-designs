@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer email design</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/assets/css/viewer.css">
+</head>
+<body>
+  <div class="bar">
+    <span><a href="/">All designs</a> &nbsp;/&nbsp; <span class="title">Customer email</span></span>
+    <span class="tools" role="group" aria-label="Width">
+      <button type="button" data-w="600" aria-pressed="true">Computer</button>
+      <button type="button" data-w="375" aria-pressed="false">Phone</button>
+    </span>
+  </div>
+  <div class="stage"><iframe id="frame" title="Customer email design with sample content" style="width:640px;height:900px"></iframe></div>
+  <p class="note">Sample content. CORE puts each real message inside this frame. Ask Claude in SEED to change the look.</p>
+  <script src="/assets/js/designs.js"></script>
+  <script>
+    var frame = document.getElementById('frame');
+    frame.addEventListener('load', function () { SeedDesigns.fitHeight(frame); setTimeout(function () { SeedDesigns.fitHeight(frame); }, 600); });
+    SeedDesigns.load('email').then(function (html) { frame.srcdoc = html; });
+    document.querySelectorAll('[data-w]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        document.querySelectorAll('[data-w]').forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+        frame.style.width = (Number(b.dataset.w) + 40) + 'px';
+        setTimeout(function () { SeedDesigns.fitHeight(frame); }, 250);
+      });
+    });
+  </script>
+</body>
+</html>

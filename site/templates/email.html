@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="x-apple-disable-message-reformatting">
+<meta name="color-scheme" content="light">
+<title>{{subject}}</title>
+<style>
+  @media (max-width: 620px) {
+    .card { width: 100% !important; }
+    .pad { padding-left: 22px !important; padding-right: 22px !important; }
+    .h1 { font-size: 24px !important; line-height: 30px !important; }
+  }
+</style>
+</head>
+<body style="margin:0; padding:0; background-color:#eeebe4;">
+  <!-- The preheader: the grey line inboxes show after the subject -->
+  <div style="display:none; max-height:0; overflow:hidden; mso-hide:all; font-size:1px; line-height:1px; color:#eeebe4;">{{preheader}}</div>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#eeebe4" style="background-color:#eeebe4;">
+    <tr>
+      <td align="center" style="padding:28px 12px 36px;">
+        <table role="presentation" class="card" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px; max-width:600px;">
+          <!-- Header: dark band, logo, accent rule -->
+          <tr>
+            <td align="center" bgcolor="#0b0b0b" style="background-color:#0b0b0b; padding:26px 24px 22px; border-radius:6px 6px 0 0;">
+              <!-- if:logo_url --><img src="{{logo_url}}" width="150" alt="{{company_name}}" style="display:block; width:150px; max-width:150px; height:auto; border:0;"><!-- /if:logo_url -->
+            </td>
+          </tr>
+          <tr>
+            <td bgcolor="#eaaa42" style="background-color:#eaaa42; height:4px; line-height:4px; font-size:4px;">&nbsp;</td>
+          </tr>
+          <!-- The message -->
+          <tr>
+            <td class="pad" bgcolor="#ffffff" style="background-color:#ffffff; padding:36px 44px 12px; font-family:'Source Sans 3', Arial, Helvetica, sans-serif; font-size:16px; line-height:26px; color:#2b2b2b;">
+              <h1 class="h1" style="margin:0 0 18px; font-family:'Playfair Display', Georgia, 'Times New Roman', serif; font-weight:400; font-size:28px; line-height:34px; color:#111111;">{{greeting}}</h1>
+              {{body_html}}
+            </td>
+          </tr>
+          <!-- if:button_url -->
+          <tr>
+            <td class="pad" align="left" bgcolor="#ffffff" style="background-color:#ffffff; padding:14px 44px 8px;">
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td align="center" bgcolor="#111111" style="background-color:#111111; border-radius:4px;">
+                    <a href="{{button_url}}" style="display:inline-block; padding:14px 30px; font-family:Arial, Helvetica, sans-serif; font-size:15px; font-weight:bold; letter-spacing:0.04em; color:#ffffff; text-decoration:none; border-radius:4px; border-bottom:3px solid #eaaa42;">{{button_label}}</a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <!-- /if:button_url -->
+          <!-- Signature -->
+          <tr>
+            <td class="pad" bgcolor="#ffffff" style="background-color:#ffffff; padding:24px 44px 36px; font-family:'Source Sans 3', Arial, Helvetica, sans-serif; font-size:16px; line-height:24px; color:#2b2b2b; border-radius:0 0 6px 6px;">
+              {{signature_html}}
+            </td>
+          </tr>
+          <!-- Footer -->
+          <tr>
+            <td align="center" style="padding:22px 24px 0; font-family:Arial, Helvetica, sans-serif; font-size:12px; line-height:19px; color:#6b6b6b;">
+              <strong style="color:#22398a; letter-spacing:0.12em; text-transform:uppercase;">{{company_name}}</strong><br>
+              {{company_address}}<br>
+              <a href="tel:{{company_phone}}" style="color:#6b6b6b; text-decoration:none;">{{company_phone}}</a> &nbsp;·&nbsp;
+              <a href="mailto:{{company_email}}" style="color:#6b6b6b; text-decoration:none;">{{company_email}}</a> &nbsp;·&nbsp;
+              <a href="{{company_website}}" style="color:#6b6b6b; text-decoration:underline;">Website</a><br>
+              <span style="color:#8c8c8c;">{{footer_note}}</span>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

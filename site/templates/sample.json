@@ -1,0 +1,39 @@
+{
+  "shared": {
+    "company_name": "Crown City Exteriors",
+    "logo_url": "{{asset_base}}/assets/img/logo.png",
+    "company_phone": "(913) 408-6400",
+    "company_email": "sales@crowncityexteriors.com",
+    "company_website": "https://crowncityexteriors.com",
+    "company_address": "123 Sample Street, Sample City",
+    "license": "License no. 000000 (sample)"
+  },
+  "email": {
+    "subject": "Your estimate visit is booked",
+    "preheader": "Jordan, we'll see you Tuesday at 10 am. Here's what to expect.",
+    "greeting": "Hi Jordan, you're all set",
+    "body_html": "<p style=\"margin:0 0 14px;\">Thanks for choosing us for your exterior repaint. Your estimate visit is booked for <strong>Tuesday, December 8 at 10:00 AM</strong>.</p><p style=\"margin:0 0 14px;\">Sergio will walk the house with you, check the siding and trim, and talk through colors. It takes about 45 minutes, and you'll have your proposal within two days.</p>",
+    "button_label": "View or change your visit",
+    "button_url": "https://example.com/visit",
+    "signature_html": "<p style=\"margin:0;\">See you soon,<br><strong>Red</strong><br><span style=\"color:#6b6b6b;\">Project Manager, Crown City Exteriors</span></p>",
+    "footer_note": "Sample email for the design preview. Real emails are filled in by CORE."
+  },
+  "proposal": {
+    "proposal_number": "P-1042",
+    "proposal_date": "December 5, 2026",
+    "valid_until": "January 4, 2027",
+    "customer_name": "Jordan Smith",
+    "customer_address": "456 Example Avenue, Sample City",
+    "customer_phone": "(555) 010-2299",
+    "customer_email": "jordan@example.com",
+    "project_title": "Full exterior repaint: body, trim and garage door",
+    "intro_html": "<p style=\"margin:0;\">Thank you for having us out. Below is the work we walked through together, with two coats of premium elastomeric paint on the body and semi-gloss on the trim.</p>",
+    "line_items_html": "<tr><td><strong>Prep and repair</strong><br>Pressure wash, scrape, sand, caulk all gaps, replace two rotted fascia boards</td><td class=\"num\">$1,850.00</td></tr><tr><td><strong>Body</strong><br>Two coats, elastomeric, color: Agreeable Gray</td><td class=\"num\">$5,400.00</td></tr><tr><td><strong>Trim and fascia</strong><br>Two coats, semi-gloss, color: Pure White</td><td class=\"num\">$1,950.00</td></tr><tr><td><strong>Garage door</strong><br>Two coats, color: Iron Ore</td><td class=\"num\">$450.00</td></tr>",
+    "subtotal": "$9,650.00",
+    "tax": "$0.00",
+    "total": "$9,650.00",
+    "deposit": "$2,895.00",
+    "terms_html": "<p style=\"margin:0 0 6px;\">30% deposit to schedule, balance due on completion and walkthrough. Colors are confirmed in writing before work starts. Rain days move the schedule; we'll tell you the night before.</p><p style=\"margin:0;\">Sample terms for the design preview. Real terms come from CORE.</p>",
+    "prepared_by": "Red, Project Manager"
+  }
+}

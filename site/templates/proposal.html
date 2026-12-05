@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Proposal {{proposal_number}} · {{company_name}}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  @page { size: letter; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Source Sans 3', Arial, Helvetica, sans-serif; font-size: 10.5pt; line-height: 1.5; color: #222;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact; background: #fff;
+  }
+  .page { width: 8.5in; min-height: 11in; padding: 0 0 0.9in; position: relative; }
+  .band { background: #0b0b0b; color: #fff; padding: 0.42in 0.7in 0.36in; display: flex; align-items: center; justify-content: space-between; }
+  .band img { width: 1.7in; height: auto; display: block; }
+  .band .doc { text-align: right; }
+  .band .doc h1 { font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: 26pt; margin: 0; letter-spacing: 0.02em; }
+  .band .doc p { margin: 2pt 0 0; color: #cfcfcf; font-size: 9.5pt; }
+  .rule { height: 5px; background: #eaaa42; }
+  .body { padding: 0.4in 0.7in 0; }
+  .meta { display: grid; grid-template-columns: 1fr 1fr; gap: 0.3in; margin-bottom: 0.3in; }
+  .meta h2 { font-size: 8pt; letter-spacing: 0.14em; text-transform: uppercase; color: #22398a; margin: 0 0 4pt; }
+  .meta p { margin: 0; }
+  .project { font-family: 'Playfair Display', Georgia, serif; font-size: 17pt; font-weight: 400; margin: 0 0 8pt; color: #111; }
+  .intro { margin: 0 0 0.25in; color: #333; }
+  table.items { width: 100%; border-collapse: collapse; margin-bottom: 0.2in; }
+  table.items th { text-align: left; font-size: 8pt; letter-spacing: 0.12em; text-transform: uppercase; color: #fff; background: #22398a; padding: 7pt 9pt; }
+  table.items th.num, table.items td.num { text-align: right; white-space: nowrap; }
+  table.items td { padding: 8pt 9pt; border-bottom: 1px solid #e3e0d8; vertical-align: top; }
+  table.items tr { break-inside: avoid; }
+  table.items tr:nth-child(even) td { background: #faf8f3; }
+  .totals { width: 3.2in; margin-left: auto; break-inside: avoid; }
+  .totals div { display: flex; justify-content: space-between; padding: 4pt 0; }
+  .totals .grand { border-top: 2px solid #111; margin-top: 4pt; padding-top: 7pt; font-size: 13pt; font-weight: 700; }
+  .totals .deposit { color: #7a5a12; font-weight: 600; }
+  .terms { margin-top: 0.3in; font-size: 9pt; color: #444; break-inside: avoid; }
+  .terms h2, .sign h2 { font-size: 8pt; letter-spacing: 0.14em; text-transform: uppercase; color: #22398a; margin: 0 0 4pt; }
+  .sign { margin-top: 0.35in; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5in; break-inside: avoid; }
+  .sign .line { border-bottom: 1px solid #111; height: 0.45in; }
+  .sign p { margin: 4pt 0 0; font-size: 9pt; color: #555; }
+  .foot { position: absolute; left: 0.7in; right: 0.7in; bottom: 0.3in; display: flex; justify-content: space-between; font-size: 8pt; color: #777; border-top: 1px solid #e3e0d8; padding-top: 6pt; }
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="band">
+      <!-- if:logo_url --><img src="{{logo_url}}" alt="{{company_name}}"><!-- /if:logo_url -->
+      <div class="doc">
+        <h1>Proposal</h1>
+        <p>No. {{proposal_number}} · {{proposal_date}}</p>
+        <p>Valid until {{valid_until}}</p>
+      </div>
+    </div>
+    <div class="rule"></div>
+    <div class="body">
+      <div class="meta">
+        <div>
+          <h2>Prepared for</h2>
+          <p><strong>{{customer_name}}</strong><br>{{customer_address}}<br>{{customer_phone}} · {{customer_email}}</p>
+        </div>
+        <div>
+          <h2>Prepared by</h2>
+          <p><strong>{{company_name}}</strong><br>{{prepared_by}}<br>{{company_phone}} · {{company_email}}</p>
+        </div>
+      </div>
+      <h3 class="project">{{project_title}}</h3>
+      <div class="intro">{{intro_html}}</div>
+      <table class="items">
+        <thead><tr><th>Work</th><th class="num">Amount</th></tr></thead>
+        <tbody>{{line_items_html}}</tbody>
+      </table>
+      <div class="totals">
+        <div><span>Subtotal</span><span>{{subtotal}}</span></div>
+        <div><span>Tax</span><span>{{tax}}</span></div>
+        <div class="grand"><span>Total</span><span>{{total}}</span></div>
+        <div class="deposit"><span>Deposit to schedule</span><span>{{deposit}}</span></div>
+      </div>
+      <div class="terms">
+        <h2>Terms</h2>
+        {{terms_html}}
+      </div>
+      <div class="sign">
+        <div><div class="line"></div><p>Customer signature and date</p></div>
+        <div><div class="line"></div><p>{{company_name}} and date</p></div>
+      </div>
+    </div>
+    <div class="foot">
+      <span>{{company_name}} · {{company_address}}</span>
+      <span>{{license}}</span>
+    </div>
+  </div>
+</body>
+</html>

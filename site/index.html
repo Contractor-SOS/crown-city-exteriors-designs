@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email and PDF designs</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/assets/css/viewer.css">
+</head>
+<body>
+  <div class="gallery">
+    <h1>Email and PDF designs</h1>
+    <p class="lead">How customer emails and proposal PDFs look. Ask Claude in SEED for any change, like “put our house photo behind the header” or “make the proposal's table navy and gold”. Changes show here first and reach customers only after you approve them.</p>
+    <div class="cards">
+      <a class="card" href="/email"><div class="shot"><iframe data-design="email" title="Customer email preview" style="width:640px;height:1000px"></iframe></div><div class="label"><strong>Customer email</strong><span>The frame every customer email is sent in</span></div></a>
+      <a class="card" href="/proposal"><div class="shot"><iframe data-design="proposal" title="Proposal PDF preview" style="width:816px;height:1056px"></iframe></div><div class="label"><strong>Proposal PDF</strong><span>The page layout of every proposal</span></div></a>
+    </div>
+  </div>
+  <script src="/assets/js/designs.js"></script>
+  <script>
+    document.querySelectorAll('iframe[data-design]').forEach(function (f) {
+      f.style.transform = 'translateX(-50%) scale(' + (f.dataset.design === 'email' ? 0.5 : 0.36) + ')';
+      SeedDesigns.load(f.dataset.design).then(function (html) { f.srcdoc = html; });
+    });
+  </script>
+</body>
+</html>
